@@ -1,0 +1,29 @@
+language: "ru-RU"
+
+reviews:
+  profile: "assertive"
+  high_level_summary: true
+  auto_review:
+    enabled: true
+    drafts: true
+  path_instructions:
+    - path: "core/src/main/java/**/*.java"
+      instructions: |
+        Сравнивай изменения с архитектурой и стилем оригинального Shattered Pixel Dungeon (00-Evan).
+        Ищи признаки AI-slop и потенциальные баги:
+        1. Использование libGDX Scene2D (com.badlogic.gdx.scenes.scene2d) вместо движка com.watabou.noosa (Window, StyledButton, RenderedTextBlock).
+        2. Классы Item, Mob, Buff, Blob, Room, Enchantment, Glyph без публичного конструктора без аргументов (public ClassName() {}) или без сохранения новых полей в storeInBundle/restoreFromBundle.
+        3. Методы Actor.act(), где ветка возвращает true без вызова spend() (приводит к софтлоку).
+        4. Прямая мутация level.map[cell] вместо вызова Level.set(cell, terrain).
+        5. Хардкод пользовательских строк вместо Messages.get() и использование e.printStackTrace() вместо ShatteredPixelDungeon.reportException().
+        6. Сетевые запросы в основном потоке рендера вместо фонового потока с возвратом через Game.runOnRenderThread().
+        7. Избыточные комментарии к очевидным строкам кода и переусложнённые абстракции.
+    - path: "core/src/main/assets/messages/**/*.properties"
+      instructions: |
+        Сравни стиль текстов с оригинальными локализациями Shattered Pixel Dungeon.
+        Отмечай водянистые нейросетевые клише, отсутствие конкретных цифр/механик
+        и забытое выделение игровых терминов через _нижние подчёркивания_.
+    - path: "SPD-classes/**/*.java"
+      instructions: |
+        Проверяй корректность работы с OpenGL/FBO, сброс батчей Quad.flush() при смене шейдеров
+        и отсутствие утечек текстур или буферов.
